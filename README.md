@@ -1,5 +1,7 @@
 # Retail Sales Analytics
 
+[![Retail analytics CI](https://github.com/Abdul1528/retail-sales-analytics/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Abdul1528/retail-sales-analytics/actions/workflows/tests.yml)
+
 A Windows application for exploring retail revenue, customer behaviour and product combinations. The 11-page Streamlit dashboard brings together MySQL reporting, predictive models and historical tests. The supplied transaction history runs from **1 December 2010 to 9 December 2011**. All amounts are GBP.
 
 [Open the local dashboard](http://127.0.0.1:8501/) · [Executive summary](http://127.0.0.1:8501/Executive_Summary) · [User guide](docs/dashboard-guide.md) · [Data dictionary](docs/data-dictionary.md) · [ML evaluation](docs/ml-evaluation.md) · [Portfolio checks](docs/portfolio-checks.md)
