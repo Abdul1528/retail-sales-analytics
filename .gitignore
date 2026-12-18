@@ -1,0 +1,98 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# PyCharm configuration
+.idea/
+
+# Database credentials and secrets
+.env
+.env.*
+!.env.example
+.mylogin.cnf
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Testing and coverage files
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Dataset files
+data/raw/
+data/processed/
+
+# Temporary files
+~$*.xlsx
+*.log
+
+# Local tooling, virtual environments and generated package files
+/.agents/
+/.codex/
+/.vscode/
+/CODEX_HANDOFF.md
+env/
+.venv-*/
+.tox/
+.nox/
+.ruff_cache/
+.mypy_cache/
+.coverage.*
+build/
+dist/
+*.egg-info/
+*.py[cod]
+Thumbs.db
+.DS_Store
+
+# Local authentication and machine configuration. Keep the dashboard theme.
+.streamlit/*
+!.streamlit/config.toml
+*.pem
+*.key
+*.pfx
+*.p12
+*.cnf
+*.env
+secrets.toml
+credentials.json
+id_rsa*
+id_ed25519*
+/sql/retail_analysis.sql
+
+# Private inputs, exports and local run evidence. Only reviewed QA prose is public.
+/data/
+/reports/*
+!/reports/DASHBOARD_QA_2026-12-17.md
+*.xlsx
+*.xls
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.sqlite*
+*.db
+*.sql.gz
+*.dump
+*.zip
+*.bak
+*.tmp
+/exports/
+/backups/
+
+# Model artifacts and run manifests
+/models/
+/artifacts/
+/mlruns/
+*.joblib
+*.pickle
+*.pkl
+*.bin
+*.onnx
+*.h5
+*.safetensors

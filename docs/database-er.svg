@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+<title id="title">Database ER diagram</title><desc id="desc">Physical schema of retail_sales_analytics. Arrows show view dependencies. The database has no foreign keys.</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#487489"/></marker></defs>
+<rect width="1200" height="780" rx="20" fill="#eff5f7"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#143447">
+<text x="40" y="45" font-size="15" font-weight="700" fill="#006d63" letter-spacing="2">RETAIL ANALYTICS   /   TECHNICAL REFERENCE</text>
+<text x="40" y="90" font-size="34" font-weight="700">Database ER diagram</text>
+<text x="40" y="122" font-size="18">Physical schema of retail_sales_analytics. Arrows show view dependencies. The database has no foreign keys.</text>
+<g transform="translate(40 158)"><rect width="516" height="545" rx="15" fill="#123549" stroke="#c1d5dd"/>
+<text x="22" y="36" font-size="21" font-weight="700" fill="#79E5D2">retail_lines    /    BASE TABLE</text>
+</g><text x="63" y="235" font-size="17" fill="#fff">line_id   •   PK</text><text x="280" y="235" font-size="16" fill="#a5e4de">BIGINT  NN</text>
+<text x="63" y="268" font-size="17" fill="#fff">InvoiceNo</text><text x="280" y="268" font-size="16" fill="#a5e4de">VARCHAR(32)</text>
+<text x="63" y="301" font-size="17" fill="#fff">StockCode</text><text x="280" y="301" font-size="16" fill="#a5e4de">VARCHAR(32)</text>
+<text x="63" y="334" font-size="17" fill="#fff">Description</text><text x="280" y="334" font-size="16" fill="#a5e4de">VARCHAR(255)</text>
+<text x="63" y="367" font-size="17" fill="#fff">Quantity</text><text x="280" y="367" font-size="16" fill="#a5e4de">INT</text>
+<text x="63" y="400" font-size="17" fill="#fff">InvoiceDate</text><text x="280" y="400" font-size="16" fill="#a5e4de">DATETIME</text>
+<text x="63" y="433" font-size="17" fill="#fff">UnitPrice</text><text x="280" y="433" font-size="16" fill="#a5e4de">DECIMAL(18,6)</text>
+<text x="63" y="466" font-size="17" fill="#fff">CustomerID</text><text x="280" y="466" font-size="16" fill="#a5e4de">VARCHAR(20)</text>
+<text x="63" y="499" font-size="17" fill="#fff">Country</text><text x="280" y="499" font-size="16" fill="#a5e4de">VARCHAR(100)</text>
+<text x="63" y="532" font-size="17" fill="#fff">duplicate_flag</text><text x="280" y="532" font-size="16" fill="#a5e4de">TINYINT(1)  NN</text>
+<text x="63" y="565" font-size="17" fill="#fff">amount</text><text x="280" y="565" font-size="16" fill="#a5e4de">DECIMAL(20,4)</text>
+<text x="63" y="598" font-size="17" fill="#fff">transaction_type</text><text x="280" y="598" font-size="16" fill="#a5e4de">VARCHAR(32)  NN</text><text x="63" y="666" font-size="17" fill="#fff">One row per source line   ·   InnoDB   ·   utf8mb4_bin</text><g transform="translate(698 158)"><rect width="462" height="143" rx="15" fill="white" stroke="#c1d5dd"/>
+<text x="22" y="36" font-size="21" font-weight="700" fill="#046a60">v_sales    /    VIEW</text>
+<text x="22" y="69" font-size="17" fill="#24485b">One eligible sale line · all 12 fields</text>
+<text x="22" y="95" font-size="17" fill="#24485b">duplicate_flag = 0</text>
+<text x="22" y="121" font-size="17" fill="#24485b">transaction_type = 'sale'</text></g><g transform="translate(698 337)"><rect width="462" height="143" rx="15" fill="white" stroke="#c1d5dd"/>
+<text x="22" y="36" font-size="21" font-weight="700" fill="#046a60">v_cancellations    /    VIEW</text>
+<text x="22" y="69" font-size="17" fill="#24485b">One eligible cancellation line · all 12 fields</text>
+<text x="22" y="95" font-size="17" fill="#24485b">duplicate_flag = 0</text>
+<text x="22" y="121" font-size="17" fill="#24485b">transaction_type = 'cancellation'</text></g><g transform="translate(698 516)"><rect width="462" height="187" rx="15" fill="white" stroke="#c1d5dd"/>
+<text x="22" y="36" font-size="21" font-weight="700" fill="#046a60">v_monthly    /    VIEW</text>
+<text x="22" y="69" font-size="17" fill="#24485b">One row per sales_month (YYYY-MM)</text>
+<text x="22" y="95" font-size="17" fill="#24485b">Eligible sales and cancellations</text>
+<text x="22" y="121" font-size="17" fill="#24485b">gross_sales · cancellation_value</text>
+<text x="22" y="147" font-size="17" fill="#24485b">net_sales · orders (distinct sales invoices)</text></g><path d="M556 229H696" fill="none" stroke="#487489" stroke-width="2.5" marker-end="url(#tip)"/><path d="M556 409H696" fill="none" stroke="#487489" stroke-width="2.5" marker-end="url(#tip)"/><path d="M556 608H696" fill="none" stroke="#487489" stroke-width="2.5" marker-end="url(#tip)"/>
+<text x="40" y="751" font-size="17" fill="#3b596b">PK = primary key   ·   NN = required   ·   InvoiceNo, StockCode and CustomerID can each recur across many lines.</text></g></svg>

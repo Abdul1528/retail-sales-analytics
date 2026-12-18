@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+<title id="title">System architecture</title><desc id="desc">The loader writes to MySQL. The dashboard and the scheduled trainer read from it.</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#487489"/></marker></defs>
+<rect width="1200" height="780" rx="20" fill="#eff5f7"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#143447">
+<text x="40" y="45" font-size="15" font-weight="700" fill="#006d63" letter-spacing="2">RETAIL ANALYTICS   /   TECHNICAL REFERENCE</text>
+<text x="40" y="90" font-size="34" font-weight="700">System architecture</text>
+<text x="40" y="122" font-size="18">The loader writes to MySQL. The dashboard and the scheduled trainer read from it.</text>
+<g transform="translate(40 157)"><rect width="320" height="133" rx="15" fill="white" stroke="#c1d5dd"/>
+<text x="22" y="36" font-size="21" font-weight="700" fill="#046a60">01   Source workbook</text>
+<text x="22" y="69" font-size="17" fill="#24485b">Online Retail.xlsx</text>
+<text x="22" y="95" font-size="17" fill="#24485b">Eight fields per line</text></g><g transform="translate(440 157)"><rect width="320" height="133" rx="15" fill="white" stroke="#c1d5dd"/>
+<text x="22" y="36" font-size="21" font-weight="700" fill="#046a60">02   Python pipeline</text>
+<text x="22" y="69" font-size="17" fill="#24485b">Classify and flag repeats</text>
+<text x="22" y="95" font-size="17" fill="#24485b">Write CSVs and metrics.json</text></g><g transform="translate(840 157)"><rect width="320" height="133" rx="15" fill="#123549" stroke="#c1d5dd"/>
+<text x="22" y="36" font-size="21" font-weight="700" fill="#79E5D2">03   MySQL 8</text>
+<text x="22" y="69" font-size="17" fill="#ffffff">Empty-table loader → retail_lines</text>
+<text x="22" y="95" font-size="17" fill="#ffffff">Three reporting views</text></g><path d="M360 222H438" fill="none" stroke="#487489" stroke-width="2.5" marker-end="url(#tip)"/><path d="M760 222H838" fill="none" stroke="#487489" stroke-width="2.5" marker-end="url(#tip)"/><g transform="translate(40 367)"><rect width="320" height="130" rx="15" fill="white" stroke="#c1d5dd"/>
+<text x="22" y="36" font-size="21" font-weight="700" fill="#046a60">Windows Task Scheduler</text>
+<text x="22" y="69" font-size="17" fill="#24485b">Daily check at 09:00</text>
+<text x="22" y="95" font-size="17" fill="#24485b">Interactive user session</text></g><g transform="translate(440 367)"><rect width="320" height="130" rx="15" fill="white" stroke="#c1d5dd"/>
+<text x="22" y="36" font-size="21" font-weight="700" fill="#046a60">04   Independent trainer</text>
+<text x="22" y="69" font-size="17" fill="#24485b">Check inputs and fit changes</text>
+<text x="22" y="95" font-size="17" fill="#24485b">Verify reloaded predictions</text></g><g transform="translate(840 367)"><rect width="320" height="130" rx="15" fill="white" stroke="#c1d5dd"/>
+<text x="22" y="36" font-size="21" font-weight="700" fill="#046a60">05   Dashboard inputs</text>
+<text x="22" y="69" font-size="17" fill="#24485b">Read-only CLI and Python cache</text>
+<text x="22" y="95" font-size="17" fill="#24485b">Invoice, buyer and product data</text></g><path d="M360 430H438" fill="none" stroke="#487489" stroke-width="2.5" marker-end="url(#tip)"/><path d="M920 290V327H600V365" fill="none" stroke="#487489" stroke-width="2.5" marker-end="url(#tip)"/><path d="M1050 290V365" fill="none" stroke="#487489" stroke-width="2.5" marker-end="url(#tip)"/><g transform="translate(40 574)"><rect width="320" height="130" rx="15" fill="white" stroke="#c1d5dd"/>
+<text x="22" y="36" font-size="21" font-weight="700" fill="#046a60">Offline option</text>
+<text x="22" y="69" font-size="17" fill="#24485b">Processed retail_lines.csv</text>
+<text x="22" y="95" font-size="17" fill="#24485b">Sales overview only</text></g><g transform="translate(440 574)"><rect width="320" height="130" rx="15" fill="#123549" stroke="#c1d5dd"/>
+<text x="22" y="36" font-size="21" font-weight="700" fill="#79E5D2">06   Windows model store</text>
+<text x="22" y="69" font-size="17" fill="#ffffff">DPAPI-protected artifacts</text>
+<text x="22" y="95" font-size="17" fill="#ffffff">Versioned release manifests</text></g><g transform="translate(840 574)"><rect width="320" height="130" rx="15" fill="white" stroke="#c1d5dd"/>
+<text x="22" y="36" font-size="21" font-weight="700" fill="#046a60">07   Streamlit + Plotly</text>
+<text x="22" y="69" font-size="17" fill="#24485b">11 pages on localhost</text>
+<text x="22" y="95" font-size="17" fill="#24485b">Aggregate CSV and Excel exports</text></g><path d="M600 497V572" fill="none" stroke="#487489" stroke-width="2.5" marker-end="url(#tip)"/><path d="M760 640H838" fill="none" stroke="#487489" stroke-width="2.5" marker-end="url(#tip)"/><path d="M1000 497V572" fill="none" stroke="#487489" stroke-width="2.5" marker-end="url(#tip)"/><path d="M200 574V536H885V572" fill="none" stroke="#487489" stroke-width="2.5" marker-end="url(#tip)"/><path d="M490 290V310H20V640H38" fill="none" stroke="#487489" stroke-width="2.5" marker-end="url(#tip)"/>
+<text x="40" y="751" font-size="17" fill="#3b596b">The app checks for a matching release. If none matches, it calculates live and requests a training check.</text></g></svg>

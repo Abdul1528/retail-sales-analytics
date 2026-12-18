@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="206" height="40" viewBox="0 0 206 40">
+<rect width="206" height="40" rx="10" fill="#143447"/>
+<path d="M13 28V19M21 28V14M29 28V9" stroke="#67E5CD" stroke-width="5" stroke-linecap="round"/>
+<text x="44" y="26" fill="#F6FCFF" font-family="Segoe UI,Arial,sans-serif" font-weight="600" font-size="18">Retail Analytics</text>
+</svg>

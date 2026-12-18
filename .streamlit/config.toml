@@ -1,0 +1,35 @@
+[theme]
+baseFontSize = 15
+headingFontSizes = ["2rem", "1.45rem", "1.18rem", "1.05rem", "1rem", "0.9rem"]
+headingFontWeights = [700, 650, 650, 600, 600, 600]
+metricValueFontSize = "1.4rem"
+metricValueFontWeight = 650
+baseRadius = "0.8rem"
+buttonRadius = "0.55rem"
+showSidebarBorder = true
+showWidgetBorder = true
+paddingTop = "1.25rem"
+paddingBottom = "3rem"
+
+[theme.sidebar]
+paddingTop = "0.7rem"
+
+[theme.light]
+primaryColor = "#076D63"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F0F5F6"
+textColor = "#152D41"
+borderColor = "#D5E1E5"
+linkColor = "#00695F"
+
+[theme.light.sidebar]
+backgroundColor = "#F2F6F7"
+secondaryBackgroundColor = "#FFFFFF"
+
+[theme.dark]
+primaryColor = "#54D4C1"
+backgroundColor = "#101C28"
+secondaryBackgroundColor = "#1C3040"
+textColor = "#EFF7F9"
+borderColor = "#365065"
+linkColor = "#70E1CF"
